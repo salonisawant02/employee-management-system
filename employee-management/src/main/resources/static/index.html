@@ -1,0 +1,705 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMS | Employee Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- LOGIN AND REGISTER -->
+<div id="authSection">
+    <div class="auth-box">
+        <h1>EMS<span>.</span></h1>
+        <h2 id="authTitle">Welcome Back</h2>
+        <p id="authSubtitle">Login to your account</p>
+
+        <form id="loginForm">
+            <label>Email</label>
+            <input type="email" id="loginEmail" placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter your password" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <form id="registerForm" style="display:none;">
+            <label>Full Name</label>
+            <input type="text" id="registerName" placeholder="Enter full name" required>
+
+            <label>Email</label>
+            <input type="email" id="registerEmail" placeholder="Enter email" required>
+
+            <label>Password</label>
+            <input type="password" id="registerPassword" minlength="8" placeholder="Create password" required>
+
+            <button type="submit">Register</button>
+        </form>
+
+        <p id="authMessage"></p>
+
+        <p id="loginLink">
+            Don't have an account?
+            <a href="#" onclick="showRegister()">Register</a>
+        </p>
+
+        <p id="registerLink" style="display:none;">
+            Already have an account?
+            <a href="#" onclick="showLogin()">Login</a>
+        </p>
+    </div>
+</div>
+
+<!-- MAIN APPLICATION -->
+<div class="layout" id="dashboardSection" style="display:none;">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <h2>EMS<span>.</span></h2>
+            <small>HR MANAGEMENT</small>
+        </div>
+
+        <div class="side-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="active" id="dashboardNav"
+               onclick="showSection('homeSection', this); return false;">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#" id="employeeNav"
+               onclick="showSection('employeesSection', this); return false;">
+                <span>♙</span> Employees
+            </a>
+
+            <a href="#" id="departmentNav"
+               onclick="showSection('departmentSection', this); return false;">
+                <span>▤</span> Departments
+            </a>
+
+            <a href="#" id="profileNav"
+               onclick="showSection('profileSection', this); return false;">
+                <span>◉</span> My Profile
+            </a>
+        </nav>
+
+        <div class="side-label">MANAGEMENT</div>
+
+        <nav class="sidebar-nav">
+            <a href="#" id="recentNav"
+               onclick="showSection('recentSection', this); return false;">
+                <span>◷</span> Recent Employees
+            </a>
+
+            <a href="#" id="leaveNav"
+               onclick="showSection('leaveManagement', this); return false;">
+                <span>▣</span> Leave Management
+            </a>
+
+            <a href="#" id="notificationNav"
+               onclick="showSection('notificationPanel', this); return false;">
+                <span>♧</span> Notifications
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-help">
+                <span>✦</span>
+                <strong>EMS Workspace</strong>
+                <small>Your organization, managed simply.</small>
+            </div>
+
+            <button type="button" class="sidebar-logout" onclick="logout()">
+                ⇥ Logout
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="dashboard">
+
+        <!-- TOP HEADER -->
+        <header class="topbar">
+
+            <div class="page-heading">
+                <span class="breadcrumb">Workspace / Overview</span>
+                <h1 id="pageTitle">Dashboard</h1>
+                <p id="pageSubtitle">Your organization at a glance.</p>
+            </div>
+
+            <div class="topbar-right">
+                <div class="date-display" id="currentDate"></div>
+
+                <div class="user-profile">
+                    <div class="user-avatar">A</div>
+                    <div>
+                        <strong id="loggedInUser">User</strong>
+                        <small id="loggedInRole">User</small>
+                    </div>
+                </div>
+
+                <button type="button" class="logout-btn" onclick="logout()">
+                    Logout
+                </button>
+            </div>
+
+        </header>
+
+        <!-- DASHBOARD HOME -->
+        <section id="homeSection" class="app-page">
+
+            <section class="welcome-banner">
+                <div>
+                    <span class="welcome-tag" id="welcomeTag">EMS WORKSPACE</span>
+
+                    <h2>Welcome back, <span id="welcomeUser">User</span>!</h2>
+
+                    <p id="welcomeMessage">
+                        Welcome to your Employee Management System.
+                    </p>
+
+                    <p class="welcome-description">
+                        A productive organization starts with organized people.
+                        Use your workspace to manage employee information,
+                        monitor leave activities and stay updated with important
+                        organizational information.
+                    </p>
+
+                    <button type="button" onclick="openModal()"
+                            class="welcome-button" id="addEmployeeWelcome">
+                        + Add New Employee
+                    </button>
+                </div>
+
+                <div class="welcome-art">
+                    <div class="welcome-art-circle">♙</div>
+                </div>
+            </section>
+
+            <!-- ADMIN STATISTICS -->
+            <div id="adminDashboard">
+
+                <section class="dashboard-section">
+                    <div class="section-title">
+                        <div>
+                            <h2>Organization Overview</h2>
+                            <p>Key workforce statistics</p>
+                        </div>
+                    </div>
+
+                    <div class="stats">
+
+                        <div class="stat-card">
+                            <div class="stat-top">
+                                <span>Total Employees</span>
+                                <span class="stat-icon blue">♙</span>
+                            </div>
+                            <h1 id="totalEmployees">0</h1>
+                            <span class="stat-description">Registered employees</span>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-top">
+                                <span>Departments</span>
+                                <span class="stat-icon purple">▤</span>
+                            </div>
+                            <h1 id="totalDepartments">0</h1>
+                            <span class="stat-description">Unique departments</span>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-top">
+                                <span>Average Salary</span>
+                                <span class="stat-icon green">₹</span>
+                            </div>
+                            <h1 id="averageSalary">₹0</h1>
+                            <span class="stat-description">Average monthly salary</span>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-top">
+                                <span>Recently Added</span>
+                                <span class="stat-icon orange">✦</span>
+                            </div>
+                            <h1 id="recentEmployeeCount">0</h1>
+                            <span class="stat-description">Latest employee records</span>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- ANALYTICS -->
+                <section class="analytics-grid">
+
+                    <div class="analytics-card">
+                        <div class="section-title">
+                            <div>
+                                <h2>Department Overview</h2>
+                                <p>Employee distribution by department</p>
+                            </div>
+                        </div>
+
+                        <div id="departmentChart" class="chart-content">
+                            <p>Department statistics will appear here.</p>
+                        </div>
+                    </div>
+
+                    <div class="analytics-card">
+                        <div class="section-title">
+                            <div>
+                                <h2>Workforce Summary</h2>
+                                <p>Current employee statistics</p>
+                            </div>
+                        </div>
+
+                        <div class="workforce-summary">
+                            <div class="summary-row">
+                                <span>Total Employees</span>
+                                <strong id="summaryTotal">0</strong>
+                            </div>
+
+                            <div class="summary-row">
+                                <span>Departments</span>
+                                <strong id="summaryDepartments">0</strong>
+                            </div>
+
+                            <div class="summary-row">
+                                <span>Average Salary</span>
+                                <strong id="summarySalary">₹0</strong>
+                            </div>
+
+                            <div class="summary-footer">
+                                Workforce information is updated from employee records.
+                            </div>
+                        </div>
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- LEAVE OVERVIEW -->
+            <section class="dashboard-section" id="leaveOverview">
+
+                <div class="section-title">
+                    <div>
+                        <h2>Leave Overview</h2>
+                        <p>Summary of leave activities</p>
+                    </div>
+                </div>
+
+                <div class="stats leave-stats">
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Pending Leaves</span>
+                            <span class="stat-icon orange">◷</span>
+                        </div>
+                        <h1 id="pendingLeaveCount">0</h1>
+                        <span class="stat-description">Awaiting decision</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Approved Leaves</span>
+                            <span class="stat-icon green">✓</span>
+                        </div>
+                        <h1 id="approvedLeaveCount">0</h1>
+                        <span class="stat-description">Approved requests</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Rejected Leaves</span>
+                            <span class="stat-icon purple">×</span>
+                        </div>
+                        <h1 id="rejectedLeaveCount">0</h1>
+                        <span class="stat-description">Rejected requests</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- QUICK ACCESS CARDS -->
+            <section class="dashboard-section">
+
+                <div class="section-title">
+                    <div>
+                        <h2>Explore Your Workspace</h2>
+                        <p>Select a module to get started</p>
+                    </div>
+                </div>
+
+                <div class="module-grid">
+
+                    <div class="module-card"
+                         onclick="showSection('employeesSection', document.getElementById('employeeNav'))"
+                         id="employeeModule">
+                        <div class="module-icon blue">♙</div>
+                        <h3>Employee Management</h3>
+                        <p>Manage employee profiles, personal information and records.</p>
+                        <span>Open Module →</span>
+                    </div>
+
+                    <div class="module-card"
+                         onclick="showSection('leaveManagement', document.getElementById('leaveNav'))">
+                        <div class="module-icon green">▣</div>
+                        <h3>Leave Management</h3>
+                        <p>Manage leave applications, approvals and leave history.</p>
+                        <span>Open Module →</span>
+                    </div>
+
+                    <div class="module-card"
+                         onclick="showSection('departmentSection', document.getElementById('departmentNav'))"
+                         id="departmentModule">
+                        <div class="module-icon purple">▤</div>
+                        <h3>Departments</h3>
+                        <p>Explore departments and employee distribution.</p>
+                        <span>Open Module →</span>
+                    </div>
+
+                    <div class="module-card"
+                         onclick="showSection('notificationPanel', document.getElementById('notificationNav'))">
+                        <div class="module-icon orange">♧</div>
+                        <h3>Notifications</h3>
+                        <p>Stay informed about important workspace activities.</p>
+                        <span>Open Module →</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                <span>© 2026 EMS - Employee Management System</span>
+                <span>Employee Management Workspace</span>
+            </footer>
+
+        </section>
+
+        <!-- EMPLOYEE MANAGEMENT -->
+        <section id="employeesSection" class="app-page" style="display:none;">
+
+            <section class="employee-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Employee Directory</h2>
+                        <p>View and manage all employee records.</p>
+                    </div>
+
+                    <button type="button" onclick="openModal()" class="primary-button">
+                        + Add Employee
+                    </button>
+                </div>
+
+                <div class="directory-toolbar">
+                    <input type="text" id="searchInput"
+                           placeholder="Search by name, email or department..."
+                           oninput="searchEmployees()">
+
+                    <span class="directory-label">Employee Records</span>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Employee Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Department</th>
+                                <th>Salary</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="employeeTable">
+                            <tr><td colspan="7">Loading employees...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </section>
+
+        <!-- DEPARTMENTS -->
+        <section id="departmentSection" class="app-page" style="display:none;">
+
+            <section class="employee-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Department Overview</h2>
+                        <p>Employee distribution across departments.</p>
+                    </div>
+                </div>
+
+                <div id="departmentChartPage" class="chart-content">
+                    <p>Department information will appear here.</p>
+                </div>
+
+                <div class="workforce-summary">
+                    <div class="summary-row">
+                        <span>Total Employees</span>
+                        <strong id="departmentTotalEmployees">0</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>Total Departments</span>
+                        <strong id="departmentTotalCount">0</strong>
+                    </div>
+                </div>
+            </section>
+
+        </section>
+
+        <!-- RECENT EMPLOYEES -->
+        <section id="recentSection" class="app-page" style="display:none;">
+
+            <section class="employee-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Recently Added Employees</h2>
+                        <p>Latest employee records in your organization.</p>
+                    </div>
+
+                    <a href="#" class="text-link"
+                       onclick="showSection('employeesSection', document.getElementById('employeeNav')); return false;">
+                        View all employees →
+                    </a>
+                </div>
+
+                <div class="recent-employee-list" id="recentEmployeeList">
+                    <p>Employee information will appear here.</p>
+                </div>
+            </section>
+
+        </section>
+
+        <!-- EMPLOYEE PROFILE -->
+        <section id="profileSection" class="app-page" style="display:none;">
+
+            <section class="employee-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>My Profile</h2>
+                        <p>View your employee information.</p>
+                    </div>
+                </div>
+
+                <div id="employeeProfileDetails">
+                    <p>Loading profile...</p>
+                </div>
+            </section>
+
+        </section>
+
+        <!-- LEAVE MANAGEMENT -->
+        <section class="employee-section app-page"
+                 id="leaveManagement" style="display:none;">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Leave Management</h2>
+                    <p>Apply for leave and manage leave requests.</p>
+                </div>
+            </div>
+
+            <!-- EMPLOYEE LEAVE AREA -->
+            <div id="employeeLeaveSection" style="display:none;">
+
+                <h3>Apply for Leave</h3>
+
+                <form id="leaveForm">
+
+                    <label for="leaveType">Leave Type</label>
+                    <select id="leaveType" required>
+                        <option value="">Select leave type</option>
+                        <option value="CASUAL">Casual Leave</option>
+                        <option value="SICK">Sick Leave</option>
+                        <option value="EARNED">Earned Leave</option>
+                    </select>
+
+                    <label for="leaveStartDate">Start Date</label>
+                    <input type="date" id="leaveStartDate" required>
+
+                    <label for="leaveEndDate">End Date</label>
+                    <input type="date" id="leaveEndDate" required>
+
+                    <label for="leaveReason">Reason</label>
+                    <textarea id="leaveReason" rows="4"
+                              placeholder="Enter your reason for leave" required></textarea>
+
+                    <button type="submit" class="primary-button">
+                        Submit Leave Request
+                    </button>
+
+                </form>
+
+                <div class="section-heading" style="margin-top:30px;">
+                    <div>
+                        <h2>My Leave History</h2>
+                        <p>View your leave requests and their status.</p>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Leave Type</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Reason</th>
+                                <th>Status</th>
+                                <th>Rejection Reason</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="myLeaveTable">
+                            <tr><td colspan="6">Leave history will appear here.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+            <!-- ADMIN LEAVE AREA -->
+            <div id="adminLeaveSection" style="display:none;">
+
+                <h3>All Leave Requests</h3>
+                <p>Review employee leave applications and take action.</p>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Leave ID</th>
+                                <th>Employee ID</th>
+                                <th>Leave Type</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Reason</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="allLeaveTable">
+                            <tr><td colspan="8">Leave requests will appear here.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- NOTIFICATIONS -->
+        <section class="notification-panel app-page"
+                 id="notificationPanel" style="display:none;">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Notification Center</h2>
+                    <p>Stay updated with important organizational activities.</p>
+                </div>
+
+                <button type="button" class="primary-button"
+                        onclick="loadNotifications()">
+                    Refresh Notifications
+                </button>
+            </div>
+
+            <div class="notification-summary">
+
+                <div class="stat-card">
+                    <span>Total Notifications</span>
+                    <h2 id="totalNotifications">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Unread Notifications</span>
+                    <h2 id="unreadNotifications">0</h2>
+                </div>
+
+            </div>
+
+            <div id="notificationList">
+                <p>Loading notifications...</p>
+            </div>
+
+        </section>
+
+        <!-- MAIN FOOTER -->
+        <footer class="dashboard-footer">
+            <span>© 2026 EMS - Employee Management System</span>
+            <span>Employee Management Workspace</span>
+        </footer>
+
+    </main>
+</div>
+
+<!-- ADD / EDIT EMPLOYEE MODAL -->
+<div class="modal" id="employeeModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <div>
+                <h2 id="modalTitle">Add Employee</h2>
+                <p>Enter employee information below.</p>
+            </div>
+
+            <button type="button" class="close-btn" onclick="closeModal()">×</button>
+        </div>
+
+        <form id="employeeForm">
+
+            <input type="hidden" id="employeeId">
+
+            <label>First Name</label>
+            <input type="text" id="firstName" required>
+
+            <label>Last Name</label>
+            <input type="text" id="lastName" required>
+
+            <label>Email</label>
+            <input type="email" id="email" required>
+
+            <label>Phone</label>
+            <input type="text" id="phone">
+
+            <label>Department</label>
+            <input type="text" id="department">
+
+            <label>Salary</label>
+            <input type="number" id="salary" min="0" step="0.01" required>
+
+            <button type="submit" id="saveButton">Save Employee</button>
+
+        </form>
+
+    </div>
+</div>
+
+<!-- JAVASCRIPT FILES -->
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/employees.js"></script>
+<script src="js/leaves.js"></script>
+<script src="js/app.js"></script>
+<script src="js/notifications.js"></script>
+
+</body>
+</html>

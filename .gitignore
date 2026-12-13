@@ -1,0 +1,21 @@
+
+# Java build files
+**/target/
+
+# Eclipse files
+.metadata/
+**/.classpath
+**/.project
+**/.settings/
+
+# Environment and secrets
+**/.env
+**/.env.*
+**/application-local.properties
+
+# Logs
+*.log
+
+# IDE files
+.idea/
+.vscode/
